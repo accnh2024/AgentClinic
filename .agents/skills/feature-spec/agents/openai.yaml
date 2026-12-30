@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Spec"
+  short_description: "Plan the next AgentClinic roadmap phase"
+  default_prompt: "Use $feature-spec to identify the next roadmap phase and interview me before creating its branch and spec."
