@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Agent {
+  id       String    @id
+  bookings Booking[]
+}
+
+model Ailment {
+  id          String   @id
+  observation String
+  cause       String
+  therapy     Therapy?
+}
+
+model Therapy {
+  id        String  @id
+  name      String
+  goal      String
+  ailmentId String  @unique
+  ailment   Ailment @relation(fields: [ailmentId], references: [id])
+  slots     Slot[]
+}
+
+model Slot {
+  id        String   @id @default(uuid())
+  startsAt  DateTime
+  therapyId String
+  therapy   Therapy  @relation(fields: [therapyId], references: [id])
+  booking   Booking?
+
+  @@unique([therapyId, startsAt])
+}
+
+model Booking {
+  id      String @id
+  agentId String
+  agent   Agent  @relation(fields: [agentId], references: [id])
+  slotId  String @unique
+  slot    Slot   @relation(fields: [slotId], references: [id])
+}
